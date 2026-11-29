@@ -1,7 +1,9 @@
 const express= require("express")
 const app=express()
 
-const dbConnection=require("./model/index")
+const {dbConnection,db}=require("./model/index")
+
+
 
 const port=4000
 
