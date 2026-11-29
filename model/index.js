@@ -8,7 +8,9 @@ const dbConnection=async () => {
    let db= await sequelize.authenticate()
  console.log('Connection has been established successfully.');
 
- await sequelize.sync({alter:false})
+ await sequelize.sync({alter:false}).then(()=>console.log("migration successful")
+ ).catch(()=>console.log("migration unsuccessful")
+ )
 
  console.log("all models synchronize successfully.........");
  
@@ -27,7 +29,7 @@ const db={}
  db.user
 = require("./userModel")(sequelize,DataTypes)
 
-
+db.blog= require("./blogModel")(sequelize,DataTypes)
 
 
 module.exports={dbConnection,db}
