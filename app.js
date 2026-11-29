@@ -3,22 +3,36 @@ const app=express()
 
 const {dbConnection,db}=require("./model/index")
 
+app.use(express.urlencoded({extended:true})) // ssr
 
+app.use(express.json()) //csr
 
 const port=4000
 
 const path=require("path")
+const User = require("./model/userModel")
+const sequelize = require("./config/dbConfig")
 
 app.set("view engine","ejs")
 
 app.use(express.static(path.join(__dirname,"public/")))
 
-
-
 app.get("/register",(req,res)=>{
     res.render("auth/register")
 })
 
+app.post("/register",async(req,res)=>{
+    // console.log(req.body);
+    const {username,email,password}=req.body
+
+    const userData=await db.user.create({
+        userName:username,email,password
+    })
+
+    res.json({msg:"registeration successful...",
+        data:userData
+    })
+})
 
 app.get("/login",(req,res)=>{
     res.render("auth/login")

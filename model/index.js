@@ -15,7 +15,7 @@ const dbConnection=async () => {
  console.log("all models synchronize successfully.........");
  
 
- sequelize.close()
+//  sequelize.close()
  return db
 } catch (error) {
     console.error('Unable to connect to the database:', error);
