@@ -1,4 +1,6 @@
 const express= require("express")
+const jwt=require("jsonwebtoken")
+
 const app=express()
 
 const bcrypt=require("bcrypt")
@@ -71,6 +73,8 @@ app.post("/login",async(req,res)=>{
             email
         }
     })
+    // console.log(userExisted);
+    
 
         if(!userExisted){
 return res.status(400).json({
@@ -88,8 +92,15 @@ if(!passwordMatched){
     })
 }
 
+const token=jwt.sign({id:userExisted.id},process.env.jwt_secret_key,{
+    expiresIn:"30d"
+})
+
+res.cookie("jwtToken",token)
+
     res.status(200).json({
-        msg:"logged in successfully..........."
+        msg:"logged in successfully...........",
+        token:token
     })
     } catch (error) {
         console.log(error,"err in logged in:---->");
