@@ -62,6 +62,44 @@ app.get("/login",(req,res)=>{
     res.render("auth/login")
 })
 
+app.post("/login",async(req,res)=>{
+    try {
+        const {email,password}=req.body
+
+    let userExisted=await db.user.findOne({
+        where:{
+            email
+        }
+    })
+
+        if(!userExisted){
+return res.status(400).json({
+    msg:"email not registered yet....please try another one...."
+})
+    }
+
+    
+
+const passwordMatched= bcrypt.compare(password,userExisted.password)
+
+if(!passwordMatched){
+    return res.status(400).json({
+        msg:"password didn't matched...please try the correct one..."
+    })
+}
+
+    res.status(200).json({
+        msg:"logged in successfully..........."
+    })
+    } catch (error) {
+        console.log(error,"err in logged in:---->");
+        
+    }
+
+    
+    
+})
+
 app.get("/navbar",(req,res)=>{
     res.render("components/navbar")
 })
