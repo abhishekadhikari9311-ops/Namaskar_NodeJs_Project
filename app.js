@@ -1,6 +1,8 @@
 const express= require("express")
 const app=express()
 
+const bcrypt=require("bcrypt")
+
 const {dbConnection,db}=require("./model/index")
 
 app.use(express.urlencoded({extended:true})) // ssr
@@ -10,8 +12,6 @@ app.use(express.json()) //csr
 const port=4000
 
 const path=require("path")
-const User = require("./model/userModel")
-const sequelize = require("./config/dbConfig")
 
 app.set("view engine","ejs")
 
@@ -25,8 +25,10 @@ app.post("/register",async(req,res)=>{
     // console.log(req.body);
     const {username,email,password}=req.body
 
+    const hashPassword=await bcrypt.hash(password,10)
+
     const userData=await db.user.create({
-        userName:username,email,password
+        userName:username,email,password:hashPassword
     })
 
     res.json({msg:"registeration successful...",
