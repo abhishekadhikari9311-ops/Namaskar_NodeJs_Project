@@ -22,8 +22,26 @@ app.get("/register",(req,res)=>{
 })
 
 app.post("/register",async(req,res)=>{
-    // console.log(req.body);
-    const {username,email,password}=req.body
+    try {
+        const {username,email,password}=req.body
+
+        if(!username||!email||!password){
+            return res.status(400).json({
+                msg:"all fields are required compulsarily..."
+            })
+        }
+
+       let userExisted=await db.user.findOne({
+        where:{
+            email
+        }
+       })
+
+       if(userExisted){
+        res.status(400).json({
+            msg:"email already registered please choose another...."
+        })
+       }
 
     const hashPassword=await bcrypt.hash(password,10)
 
@@ -34,6 +52,10 @@ app.post("/register",async(req,res)=>{
     res.json({msg:"registeration successful...",
         data:userData
     })
+    } catch (error) {
+        console.log(error,"error occured in server:---->")
+    }
+    
 })
 
 app.get("/login",(req,res)=>{
