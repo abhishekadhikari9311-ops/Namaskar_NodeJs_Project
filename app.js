@@ -1,9 +1,10 @@
 const express= require("express")
-const jwt=require("jsonwebtoken")
+
+const userRoutes=require("./routes/auth/userRoutes")
 
 const app=express()
 
-const bcrypt=require("bcrypt")
+const getNavbar=require("./routes/components/navbar")
 
 const {dbConnection}=require("./model/index")
 
@@ -14,19 +15,14 @@ app.use(express.json()) //csr
 const port=4000
 
 const path=require("path")
-const { getRegister, postRegister, getLogin, postLogin, getNavbar } = require("./controllers/auth/userController")
 
 app.set("view engine","ejs")
 
 app.use(express.static(path.join(__dirname,"public/")))
 
-app.get("/register",getRegister)
+app.use("",userRoutes)
 
-app.post("/register",postRegister)
-
-app.get("/login",getLogin)
-
-app.post("/login",postLogin)
+app.use("",getNavbar)
 
 app.get("/navbar",getNavbar)
 

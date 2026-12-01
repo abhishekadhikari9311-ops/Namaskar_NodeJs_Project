@@ -94,10 +94,8 @@ res.cookie("jwtToken",token)
     
 }
 
-const getNavbar=(req,res)=>{
-    res.render("components/navbar")
-}
+
 
 module.exports={
-    getRegister,postRegister,getLogin,postLogin,getNavbar
+    getRegister,postRegister,getLogin,postLogin
 }
