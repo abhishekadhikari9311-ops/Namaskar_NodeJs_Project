@@ -29,7 +29,7 @@ const db={}
  db.user
 = require("./userModel")(sequelize,DataTypes)
 
-db.blog= require("./blogModel")(sequelize,DataTypes)
+db.question= require("./questionModel")(sequelize,DataTypes)
 
 
 module.exports={dbConnection,db}

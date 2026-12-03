@@ -94,8 +94,6 @@ res.cookie("jwtToken",token)
     
 }
 
-
-
 module.exports={
     getRegister,postRegister,getLogin,postLogin
 }

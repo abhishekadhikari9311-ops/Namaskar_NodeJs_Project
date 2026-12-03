@@ -2,6 +2,8 @@ const express= require("express")
 
 const userRoutes=require("./routes/auth/userRoutes")
 
+const questionRoutes=require("./routes/questions/questionRoutes")
+
 const app=express()
 
 const getNavbar=require("./routes/components/navbar")
@@ -20,11 +22,15 @@ app.set("view engine","ejs")
 
 app.use(express.static(path.join(__dirname,"public/")))
 
+app.use(express.static(path.join(__dirname,"uploads/")))
+
+app.use("",questionRoutes)
+
 app.use("",userRoutes)
 
 app.use("",getNavbar)
 
-app.get("/navbar",getNavbar)
+
 
 const startServer=async()=>{
     try {

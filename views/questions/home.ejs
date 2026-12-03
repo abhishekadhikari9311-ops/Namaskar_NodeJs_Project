@@ -1,0 +1,52 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>All Questions</title>
+
+  <link rel="stylesheet" href="home.css">
+</head>
+
+
+<body>
+
+    <div class="container">
+
+        <h1>All Questions</h1>
+
+        <% if (questions.length > 0) { %>
+
+            <% questions.map((ques, index) => { %>
+
+                <div class="question-card">
+
+                    <h3>
+                        <%= index + 1 %>.
+                        <%= ques.questionName %>
+                    </h3>
+
+                    <p>
+                        Question ID: <%= ques.id %>
+                    </p>
+
+                </div>
+
+            <% }) %>
+
+        <% } else { %>
+
+            <div class="empty-message">
+                <h2>No Questions Found</h2>
+                <p>Please create your first question.</p>
+            </div>
+
+        <% } %>
+
+    </div>
+
+</body>
+
+</html>
