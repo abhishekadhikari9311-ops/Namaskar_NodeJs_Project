@@ -31,5 +31,7 @@ const db={}
 
 db.question= require("./questionModel")(sequelize,DataTypes)
 
+db.answer=require("./answerModel")(sequelize,DataTypes)
+
 
 module.exports={dbConnection,db}
