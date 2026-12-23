@@ -31,8 +31,8 @@
                     <p>
                         Question ID: <%= ques.id %>
                     </p>
-                    <img src="/<%= ques.questionImage %>" alt="hi" width="50%" />
-
+                    <img src="/<%= ques.questionImage %>" alt="hi" width="50%" /><hr>
+                    <h2><%= ques.user?.userName %>
                 </div>
 
             <% }) %>

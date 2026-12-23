@@ -5,7 +5,7 @@ const router=express.Router()
 
 router.route("/register").get(getRegister).post(postRegister)
 
-router.route("/login").get(getLogin).post(isAuthenticated,postLogin)
+router.route("/login").get(getLogin).post(postLogin)
 
 
 

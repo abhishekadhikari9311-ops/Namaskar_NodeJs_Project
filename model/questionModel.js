@@ -9,6 +9,9 @@ const Question=(sequelize,DataTypes)=>{
         },
         questionImage:{
             type:DataTypes.STRING,            
+        },
+        userId:{
+            type:DataTypes.STRING
         }
     })
     return question

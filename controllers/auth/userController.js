@@ -67,7 +67,7 @@ return res.status(400).json({
 
     
 
-const passwordMatched= bcrypt.compare(password,userExisted.password)
+const passwordMatched= await bcrypt.compare(password,userExisted.password)
 
 if(!passwordMatched){
     return res.status(400).json({
@@ -81,10 +81,7 @@ const token=jwt.sign({id:userExisted.id},process.env.jwt_secret_key,{
 
 res.cookie("jwtToken",token)
 
-    res.status(200).json({
-        msg:"logged in successfully...........",
-        token:token
-    })
+    res.redirect("/")
     } catch (error) {
         console.log(error,"err in logged in:---->");
         

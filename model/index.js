@@ -33,5 +33,10 @@ db.question= require("./questionModel")(sequelize,DataTypes)
 
 db.answer=require("./answerModel")(sequelize,DataTypes)
 
+// relationship
+
+db.user.hasMany(db.question)
+db.question.belongsTo(db.user)
+
 
 module.exports={dbConnection,db}

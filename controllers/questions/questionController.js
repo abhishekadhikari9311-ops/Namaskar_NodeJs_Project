@@ -1,3 +1,4 @@
+
 const { db } = require("../../model/index")
 
 const getQuestion=async(req,res)=>{
@@ -7,6 +8,7 @@ res.render("questions/question")
 const askQuestion=async(req,res)=>{
 
 try {
+    const userId=req.user
     const {question}=req.body
 
     console.log(req.file,"req:---");
@@ -16,14 +18,15 @@ try {
     
 
     if (!question) {
-        res.status(400).json({
+     return   res.status(400).json({
             msg:"please write the proper question...?"
         })
     }
 
 await db.question.create({
     questionName:question,
-    questionImage:pathName
+    questionImage:pathName,
+    userId
 })
 
 res.redirect("/")
@@ -35,13 +38,15 @@ res.redirect("/")
 }
 
 const getAllQuestion=async(req,res)=>{
-const questions=await db.question.findAll()
+const questions=await db.question.findAll({
+    include:[{
+       model:db.user,
+
+    }]
+})
 console.log(questions,"hi");
-
   
-
 res.render("questions/home",{questions})
-
 }
 
 module.exports={
