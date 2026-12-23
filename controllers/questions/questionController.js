@@ -1,6 +1,5 @@
 const { db } = require("../../model/index")
 
-
 const getQuestion=async(req,res)=>{
 res.render("questions/question")
 }
@@ -10,9 +9,9 @@ const askQuestion=async(req,res)=>{
 try {
     const {question}=req.body
 
-    // console.log(req.file,"req:---");
+    console.log(req.file,"req:---");
 
-    const pathName=req.file.path
+    const pathName=req.file.filename
     // console.log(pathName,"path");
     
 
@@ -37,8 +36,9 @@ res.redirect("/")
 
 const getAllQuestion=async(req,res)=>{
 const questions=await db.question.findAll()
-console.log(questions);
+console.log(questions,"hi");
 
+  
 
 res.render("questions/home",{questions})
 

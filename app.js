@@ -8,6 +8,8 @@ const app=express()
 
 const getNavbar=require("./routes/components/navbar")
 
+const cookieParser=require("cookie-parser")
+
 const {dbConnection}=require("./model/index")
 
 app.use(express.urlencoded({extended:true})) // ssr
@@ -20,9 +22,11 @@ const path=require("path")
 
 app.set("view engine","ejs")
 
+app.use(cookieParser())
+
 app.use(express.static(path.join(__dirname,"public/")))
 
-app.use(express.static(path.join(__dirname,"uploads/")))
+app.use(express.static(path.join(__dirname,"/uploads/")))
 
 app.use("",questionRoutes)
 
