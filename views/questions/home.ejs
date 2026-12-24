@@ -17,12 +17,14 @@
 
         <h1>All Questions</h1>
 
+         
+
         <% if (questions.length > 0) { %>
 
             <% questions.map((ques, index) => { %>
 
-                <div class="question-card">
-
+                <a href="/question/<%= ques.id %>">
+               
                     <h3>
                         <%= index + 1 %>.
                         <%= ques.questionName %>
@@ -31,9 +33,12 @@
                     <p>
                         Question ID: <%= ques.id %>
                     </p>
-                    <img src="/<%= ques.questionImage %>" alt="hi" width="50%" /><hr>
-                    <h2><%= ques.user?.userName %>
-                </div>
+                    <img src="/<%= ques.questionImage %>" alt="hi" width="30%" height="170" />
+                    <h2><%= ques.user?.userName %></h2>
+                    <hr>
+                </div></a>
+                 <a href="/createAnswer">create answers</a>
+                   <a href="/answersAll">get all answers</a>
 
             <% }) %>
 
@@ -46,7 +51,7 @@
 
         <% } %>
 
-    </div>
+    </div></a>
 
 </body>
 

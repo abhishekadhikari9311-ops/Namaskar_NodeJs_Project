@@ -4,6 +4,8 @@ const userRoutes=require("./routes/auth/userRoutes")
 
 const questionRoutes=require("./routes/questions/questionRoutes")
 
+const answerRoutes=require("./routes/answer/answerRoutes")
+
 const app=express()
 
 const getNavbar=require("./routes/components/navbar")
@@ -34,7 +36,7 @@ app.use("",userRoutes)
 
 app.use("",getNavbar)
 
-
+app.use("",answerRoutes)
 
 const startServer=async()=>{
     try {

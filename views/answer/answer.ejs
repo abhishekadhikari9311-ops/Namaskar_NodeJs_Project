@@ -1,0 +1,222 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Submit Your Answer</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f2f2f7;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 430px;
+            margin: 20px auto;
+            background: white;
+            padding: 25px;
+            border-radius: 18px;
+            box-shadow: 0 3px 15px rgba(0,0,0,0.1);
+        }
+
+        .heading {
+            text-align: center;
+            margin-bottom: 25px;
+        }
+
+        .heading h1 {
+            font-size: 24px;
+            margin-bottom: 8px;
+        }
+
+        .heading p {
+            color: #888;
+            font-size: 14px;
+        }
+
+        .question-box {
+            background: #f0f5ff;
+            padding: 15px;
+            border-radius: 12px;
+            margin-bottom: 25px;
+        }
+
+        .question-box h3 {
+            font-size: 16px;
+            margin-bottom: 8px;
+            color: #007aff;
+        }
+
+        .question-box p {
+            font-size: 14px;
+            line-height: 1.5;
+        }
+
+        .input-section {
+            margin-bottom: 25px;
+        }
+
+        .input-section label {
+            display: block;
+            font-size: 16px;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+
+        .input-description {
+            font-size: 13px;
+            color: #888;
+            margin-bottom: 10px;
+        }
+
+        textarea {
+            width: 100%;
+            min-height: 150px;
+            padding: 14px;
+            border: 1px solid #ccc;
+            border-radius: 10px;
+            font-size: 15px;
+            resize: vertical;
+            outline: none;
+        }
+
+        textarea:focus {
+            border-color: #007aff;
+        }
+
+        input[type="file"] {
+            width: 100%;
+            padding: 15px;
+            border: 2px dashed #007aff;
+            border-radius: 10px;
+            background: #f0f5ff;
+            cursor: pointer;
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 15px;
+            border: none;
+            border-radius: 10px;
+            background: #007aff;
+            color: white;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .submit-btn:hover {
+            background: #005ecb;
+        }
+
+        .back-link {
+            display: block;
+            text-align: center;
+            margin-top: 18px;
+            color: #007aff;
+            text-decoration: none;
+        }
+    </style>
+
+</head>
+
+<body>
+
+    <div class="container">
+
+        <div class="heading">
+
+            <h1>Submit Your Answer</h1>
+
+            <p>Share your knowledge and help others.</p>
+
+        </div>
+
+
+        <!-- Question Information -->
+
+        
+
+        <!-- Answer Form -->
+
+        <form
+            action="/editanswers/<%= answer.id %>"
+            method="POST"
+           
+        >
+
+
+            <!-- Input 1: Answer Text -->
+
+            <div class="input-section">
+
+                <label for="answerText">
+                    1. Answer Text
+                </label>
+
+                <p class="input-description">
+                    Write your answer clearly and explain your knowledge.
+                </p>
+
+                <textarea
+                    name="answerText"
+                    id="answerText"
+                    placeholder="Write your answer here..."
+                    required
+                ><%= answer.answerText %></textarea>
+
+            </div>
+
+
+            <!-- Input 2: Answer Image -->
+
+            <div class="input-section">
+
+                <label for="answerImage">
+                    2. Answer Image
+                </label>
+
+                <p class="input-description">
+                    Upload an image related to your answer.
+                </p>
+
+                <input
+                    type="file"
+                    name="answerImage"
+                    id="answerImage"
+                    accept="image/*"
+                >
+
+            </div>
+
+
+            <!-- Submit Button -->
+
+            <button type="submit" class="submit-btn">
+                Submit Answer
+            </button>
+
+        </form>
+
+    
+
+        <a href="/questions" class="back-link">
+            Back to Questions
+        </a>
+
+    </div>
+
+</body>
+
+</html>

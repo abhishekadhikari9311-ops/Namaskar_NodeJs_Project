@@ -44,11 +44,19 @@ const questions=await db.question.findAll({
 
     }]
 })
-console.log(questions,"hi");
+// console.log(questions,"hi");
   
 res.render("questions/home",{questions})
 }
 
+const getSingleQuestion=async(req,res)=>{
+const quesId=req.params.id
+
+const question=await db.question.findByPk(quesId)
+
+    res.render("questions/single-question",{question})
+}
+
 module.exports={
-    askQuestion,getAllQuestion,getQuestion
+    askQuestion,getAllQuestion,getQuestion,getSingleQuestion
 }
