@@ -91,6 +91,17 @@ res.cookie("jwtToken",token)
     
 }
 
+const getLogout=async (req,res) => {
+
+      res.render("auth/logout")
+}
+
+const postLogout= (req,res) => {
+    
+    res.clearCookie("jwtToken")
+    res.redirect("/login")
+}
+
 module.exports={
-    getRegister,postRegister,getLogin,postLogin
+    getRegister,postRegister,getLogin,postLogin,getLogout,postLogout
 }

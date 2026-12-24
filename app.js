@@ -21,6 +21,7 @@ app.use(express.json()) //csr
 const port=4000
 
 const path=require("path")
+const isAuthenticated = require("./middlewares/isAuthenticated")
 
 app.set("view engine","ejs")
 
@@ -29,6 +30,8 @@ app.use(cookieParser())
 app.use(express.static(path.join(__dirname,"public/")))
 
 app.use(express.static(path.join(__dirname,"/uploads/")))
+
+app.use(isAuthenticated)
 
 app.use("",questionRoutes)
 

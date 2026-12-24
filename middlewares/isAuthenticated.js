@@ -5,12 +5,18 @@ async function isAuthenticated (req,res,next) {
         let token=req.cookies?.jwtToken
     
     if (!token) {
-        return res.status(400).send("token not found please choose another!!!")
+        res.locals.isLoggedIn=false
+        return next()
     }
 let tokenVerified=jwt.verify(token,process.env.jwt_secret_key)
+console.log(tokenVerified,"asd");
 
 let user= await db.user.findByPk(tokenVerified.id)
+console.log("user:",user);
+
 req.user=user.id
+
+res.locals.isLoggedIn=true
 
 return next()
    } catch (error) {
