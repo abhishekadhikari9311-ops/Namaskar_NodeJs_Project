@@ -63,6 +63,19 @@ async function getAllAnswers(req,res) {
     res.render("answer/getAllAnswers",{answers})
 }
 
+async function deleteAnswer(req,res) {
+    const {id}=req.params
+    const answerFound=await db.answer.findByPk(id)
+   const deletedAnswer= await db.answer.destroy({
+       where:{
+         id:answerFound.id
+       }
+    })
+    console.log(deletedAnswer);
+    
+res.send("deleted successfully!!!")
+}
+
 module.exports={
-getAnswer,postAnswer,getEditAnswer,postEditAnswer,getAllAnswers,createAnswer
+getAnswer,postAnswer,getEditAnswer,postEditAnswer,getAllAnswers,createAnswer,deleteAnswer
 }
