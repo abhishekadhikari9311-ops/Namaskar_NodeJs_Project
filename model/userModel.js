@@ -13,6 +13,12 @@ let user=sequelize.define("user",{
     password:{
         type:DataTypes.STRING,
         allowNull:false
+    },
+    otp:{
+        type:DataTypes.STRING,       
+    },
+    otp_Expires_At:{
+        type:DataTypes.DATE
     }
 })
 return user

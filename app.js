@@ -12,6 +12,8 @@ const getNavbar=require("./routes/components/navbar")
 
 const cookieParser=require("cookie-parser")
 
+
+
 const {dbConnection}=require("./model/index")
 
 app.use(express.urlencoded({extended:true})) // ssr
@@ -22,6 +24,7 @@ const port=4000
 
 const path=require("path")
 const isAuthenticated = require("./middlewares/isAuthenticated")
+const session = require("express-session")
 
 app.set("view engine","ejs")
 
@@ -32,6 +35,12 @@ app.use(express.static(path.join(__dirname,"public/")))
 app.use(express.static(path.join(__dirname,"/uploads/")))
 
 app.use(isAuthenticated)
+
+app.use(session({
+    secret:process.env.SESSION_SECRET,
+    resave:false,
+    saveUninitialized:false,
+}))
 
 app.use("",questionRoutes)
 
