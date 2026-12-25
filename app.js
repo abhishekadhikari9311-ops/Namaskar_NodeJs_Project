@@ -12,7 +12,7 @@ const getNavbar=require("./routes/components/navbar")
 
 const cookieParser=require("cookie-parser")
 
-
+const flash=require("connect-flash")
 
 const {dbConnection}=require("./model/index")
 
@@ -41,6 +41,8 @@ app.use(session({
     resave:false,
     saveUninitialized:false,
 }))
+
+app.use(flash())
 
 app.use("",questionRoutes)
 

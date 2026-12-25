@@ -4,7 +4,8 @@ const jwt=require("jsonwebtoken")
 const { sendEmail } = require("../../service/sendEmail")
 
 const getRegister=(req,res)=>{
-    res.render("auth/register")
+  const error=  req.flash("error")
+    res.render("auth/register",{error})
 }
 
 const postRegister=async(req,res)=>{
@@ -35,17 +36,21 @@ const postRegister=async(req,res)=>{
         userName:username,email,password:hashPassword
     })
 
-    res.json({msg:"registeration successful...",
-        data:userData
-    })
+    req.flash("success","registered successfully!!!")
+
+    res.redirect("/login")
+    
     } catch (error) {
         console.log(error,"error occured in server:---->")
+        req.flash("error","something went wrong!!")
+        res.redirect("/register")
     }
     
 }
 
 const getLogin=(req,res)=>{
-    res.render("auth/login")
+  const success =  req.flash("success")
+    res.render("auth/login",{success})
 }
 
 const postLogin=async(req,res)=>{
