@@ -41,7 +41,7 @@ const postRegister=async(req,res)=>{
     res.redirect("/login")
     
     } catch (error) {
-        console.log(error,"error occured in server:---->")
+        // console.log(error,"error occured in server:---->")
         req.flash("error","something went wrong!!")
         res.redirect("/register")
     }
@@ -89,7 +89,7 @@ res.cookie("jwtToken",token)
 
     res.redirect("/")
     } catch (error) {
-        console.log(error,"err in logged in:---->");
+        // console.log(error,"err in logged in:---->");
         
     }
 

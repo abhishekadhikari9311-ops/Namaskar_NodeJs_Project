@@ -151,7 +151,7 @@
                         <%= answer.answerText %>
                     </p>
 
-                  
+               <span id="no"></span>   <button onclick="likesNo('<%- answer.id %>')" id="like">LIKES</button>
 
 
                     <% if (answer.answerImage) { %>
@@ -226,6 +226,20 @@
         </a>
 
     </div>
+
+    <script src="/socket.io/socket.io.js"></script>
+<script>
+  const socket = io();
+  function likesNo(answerId) {
+    console.log("triggered:--",answerId);
+    socket.emit("like",answerId)
+  socket.on("likeUpdate",(likesCount)=>{
+    const likeUpdate=document.getElementById("no")
+    likeUpdate.textContent=likesCount
+  })
+  }
+  
+</script>
 
 </body>
 </html>

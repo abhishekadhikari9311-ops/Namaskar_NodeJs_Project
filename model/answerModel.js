@@ -10,6 +10,9 @@ const answer= sequelize.define("answer",{
     },
     answerImage:{
         type:DataTypes.STRING,
+    },
+    likes:{
+      type:DataTypes.INTEGER  
     }
 })
 return answer
